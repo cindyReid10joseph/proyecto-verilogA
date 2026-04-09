@@ -1,0 +1,25 @@
+`include "constants.vams"
+`include "disciplines.vams"
+
+module amp_sat(p, n, inp, inn);
+    inout p, n, inp, inn;
+    electrical p, n, inp, inn;
+
+    parameter real Av   = 10.0;
+    parameter real Vmax = 5.0;
+    parameter real Vmin = -5.0;
+
+    real vd, vo;
+
+    analog begin
+        vd = V(inp, inn);
+        vo = Av * vd;
+
+        if (vo > Vmax)
+            vo = Vmax;
+        else if (vo < Vmin)
+            vo = Vmin;
+
+        V(p, n) <+ vo;
+    end
+endmodule
