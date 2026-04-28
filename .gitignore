@@ -1,0 +1,8 @@
+*.osdi
+*.tar.gz
+openvaf_new.tar.gz
+run_veriloga.cmd
+run_veriloga.sp
+.spiceinit
+1
+Figure_*.png
